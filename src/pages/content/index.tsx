@@ -29,7 +29,7 @@ function removeFiltersFromElement(element: HTMLElement): boolean {
       }
 
       // If it's from a class or external stylesheet, override it
-      element.style.filter = "none";
+      element.style.setProperty("filter", "none", "important");
       console.log(
         `[Colorful] Overrode filter on ${element.tagName} with 'none'`
       );
@@ -74,10 +74,12 @@ function removeGlobalFilters(): void {
     console.log(
       "[Colorful] Successfully removed grayscale/saturate filters from global elements"
     );
+  } else {
+    console.log(
+      "[Colorful] No grayscale/saturate filters found on global elements"
+    );
   }
 }
 
 // Run on page load
 removeGlobalFilters();
-
-console.log("[Colorful] Content script loaded");
